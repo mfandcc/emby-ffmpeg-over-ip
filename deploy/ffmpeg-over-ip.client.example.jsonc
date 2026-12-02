@@ -1,0 +1,16 @@
+{
+  // 客户端日志：绝不污染 stdout（stdout 严格保留给 ffprobe/ffdetect JSON 输出）
+  "log": "false",
+
+  // 服务端监听地址（支持 IP:Port 或 unix:/path/to.sock）
+  "address": "192.168.1.100:5050",
+
+  // 与服务端一致的共享密钥
+  "authSecret": "CHANGE_ME_GENERATE_WITH_OPENSSL_RAND_HEX_32",
+
+  // 可选：TCP 连接超时秒数（默认 10）
+  "dialTimeoutSeconds": 10,
+
+  // 可选：输出调试日志到 stderr
+  "debug": false
+}

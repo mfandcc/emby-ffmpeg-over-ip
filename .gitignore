@@ -1,0 +1,17 @@
+# Build artifacts
+/dist/
+/bin/
+*.exe
+emby-ffmpeg-over-ip-server*
+emby-ffmpeg-over-ip-client*
+
+# Local runtime configs (may contain real authSecret)
+*.jsonc
+!deploy/*.example.jsonc
+
+# OS / IDE files
+.DS_Store
+*.swp
+.idea/
+.vscode/
+coverage.out

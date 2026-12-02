@@ -1,0 +1,19 @@
+services:
+  emby:
+    image: emby/embyserver:latest
+    container_name: emby
+    restart: unless-stopped
+    environment:
+      - UID=2
+      - GID=2
+      - GIDLIST=2
+    ports:
+      - "8096:8096"
+    volumes:
+      - /data/emby/config:/config
+      - /strm:/strm:ro
+      # 将同一个静态客户端二进制挂载为 Emby 的三个工具入口
+      - /data/emby-ffmpeg-over-ip/emby-ffmpeg-over-ip-client:/bin/ffmpeg:ro
+      - /data/emby-ffmpeg-over-ip/emby-ffmpeg-over-ip-client:/bin/ffprobe:ro
+      - /data/emby-ffmpeg-over-ip/emby-ffmpeg-over-ip-client:/bin/ffdetect:ro
+      - /data/emby-ffmpeg-over-ip/ffmpeg-over-ip.client.jsonc:/etc/ffmpeg-over-ip/ffmpeg-over-ip.client.jsonc:ro

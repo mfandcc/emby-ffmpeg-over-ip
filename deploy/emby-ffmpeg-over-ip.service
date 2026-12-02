@@ -1,0 +1,20 @@
+[Unit]
+Description=Emby FFmpeg-Over-IP Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+
+# Emby 4.10+ binaries use a relative ELF interpreter (lib/ld-linux-x86-64.so.2).
+# The server also auto-detects this and sets Emby 4.10+ GPU/Fontconfig/SSL env defaults.
+WorkingDirectory=/opt/emby-server
+ExecStart=/usr/local/bin/emby-ffmpeg-over-ip-server --config /etc/emby-ffmpeg-over-ip/server.jsonc
+
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

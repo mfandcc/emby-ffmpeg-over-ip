@@ -1,0 +1,28 @@
+{
+  // 日志输出："stdout" | "stderr" | "false" | "/path/to/server.log"
+  "log": "stdout",
+
+  // 监听地址：支持 TCP ("0.0.0.0:5050") 或 Unix Socket ("unix:/run/emby-foip.sock")
+  "address": "0.0.0.0:5050",
+
+  // 与客户端保持一致的共享密钥（强烈建议通过 `openssl rand -hex 32` 生成）
+  "authSecret": "CHANGE_ME_GENERATE_WITH_OPENSSL_RAND_HEX_32",
+
+  // 远端 Emby 工具链映射（默认指向官方 emby-server .deb 安装路径）
+  "tools": {
+    "ffmpeg": "/opt/emby-server/bin/ffmpeg",
+    "ffprobe": "/opt/emby-server/bin/ffprobe",
+    "ffdetect": "/opt/emby-server/bin/ffdetect"
+  },
+
+  // 可选：将 Emby 容器内网地址改写为转码机可访问的局域网/Tailscale 地址
+  "rewrites": [
+    ["http://172.17.0.2:3000", "http://192.168.1.10:3000"]
+  ],
+
+  // 可选：并发任务上限（0 表示不限制；低内存节点可按需设为 4~8）
+  "maxConcurrent": 0,
+
+  // 可选：打印脱敏后的完整命令参数（排障时开启）
+  "debug": false
+}
